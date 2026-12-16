@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Marco Aurelio Cantuaria — Software Developer</title>
+<link rel="stylesheet" href="style.css">
+<body id="top">
+<a class="skip" href="#content">Skip to main content</a>
+<header><a href="#top" class="logo" aria-label="Marco Cantuaria, home"><svg aria-hidden="true" width="35" height="30" viewBox="0 0 11 9" fill="currentColor"><path fill-rule="evenodd" d="M2 0h1v1H2zm6 0h1v1H8zM3 1h1v1H3zm4 0h1v1H7zM2 2h7v1h1v1h1v3h-1V5H9v2H2V5H1v2H0V4h1V3h1zm1 2v1h1V4zm4 0v1h1V4zM2 7v1H1v1h2V7zm6 0v2h2V8H9V7z"/></svg>Marco Cantuaria</a>
+<nav><a href="#projects">Projects</a><a href="#about">About</a><button id="access" aria-expanded="false" aria-controls="options">Accessibility</button></nav></header>
+<fieldset id="options" hidden>
+<legend>Display preferences</legend>
+<label><input type="checkbox" id="large"> Larger text</label>
+<label><input type="checkbox" id="contrast"> High contrast</label>
+<label><input type="checkbox" id="still"> Reduce motion</label>
+<label><input type="checkbox" id="peach"> Peach background</label>
+<button id="reset">Reset preferences</button>
+</fieldset>
+<main id="content" tabindex="-1">
+<section class="hero"><div><small>Software developer</small><h1>Hi, I’m <em>Marco.</em></h1>
+<p>I build apps and games, from a pocket library for my books to a neon bike arena in space.</p>
+<a class="cta" href="#projects">Explore projects　↓</a></div>
+<svg class="art" viewBox="0 0 180 126" shape-rendering="crispEdges" aria-hidden="true">
+<defs><path id="spark" d="M-1-6h2v4h1v1h4v2H2v1H1v4h-2V2h-1V1h-4v-2h4v-1h1z"/></defs>
+<g fill="var(--accent)"><use href="#spark" x="26" y="34"/><use href="#spark" x="150" y="16"/><use href="#spark" x="163" y="52"/><path d="M14 57h3v3h-3zM46 9h3v3h-3zM136 39h3v3h-3z"/></g>
+<path fill="#feb977" opacity=".36" d="M10 106h160v5h-40v5H47v-4H10z"/>
+<g stroke="#25160d" stroke-width="2.5" fill="#ffe6bd">
+<path fill="#feb977" d="M54 18h61l14 8v65l-13 8H54z"/>
+<rect x="46" y="17" width="70" height="82" rx="5"/>
+<rect x="53" y="24" width="56" height="46" rx="5" fill="#ffca91"/>
+<rect x="56" y="27" width="50" height="40" rx="6" fill="#a34b12"/>
+<path d="M119 37h7m-7 5h7m-7 5h7M84 80h23"/>
+<path fill="#feb977" d="M54 78h6v5h-6z"/>
+<path fill="#ffdaa9" d="M53 94h58l9 13v5H42v-5z"/><path d="M53 93h58l9 14H42z"/>
+<path stroke-width="2" d="M55 97h54m-57 4h60m-47 3h31" stroke-dasharray="4 2"/>
+<path fill="#feb977" d="M8 96h36v11H8z"/><path d="M10 99h32v5H10"/><path fill="#ff9945" d="M14 85h33v11H14z"/><path d="M45 88H17v5h28"/>
+<path d="M154 87h9v11h-9z"/><path fill="#feb977" d="M134 83h22v18h-3v5h-16v-5h-3z"/>
+</g><path fill="#fffbea" d="M69 38h5v9h-5zm20 0h5v9h-5zM73 52h4v3h9v-3h4v4h-3v3H76v-3h-3zM138 86h3v11h-3z"/>
+<path fill="none" stroke="var(--accent)" stroke-width="2" d="M142 78v-5h-3v-6h3v-5m7 16v-4h3v-5h-3v-4"/>
+</svg></section>
+<section tabindex="-1" id="projects"><h2>Selected projects</h2><div id="grid"></div></section>
+<section tabindex="-1" id="about"><h2>About me</h2><p>I’m Marco Aurelio Cantuaria. I work with Flutter and Dart for mobile apps and Godot and GDScript for games. I love figuring out the small details, like how much of a book cover to show or how long a bike’s trail should linger after a turn.</p></section>
+</main><footer>© Marco Aurelio Cantuaria <a href="#top">Back to top ↑</a></footer>
+<dialog aria-labelledby="title"><div class="row"><strong id="title"></strong><button autofocus id="close" aria-label="Close gallery">×</button></div><img id="shot" alt=""><div class="row"><button id="prev" aria-label="Previous screen">←</button><span id="caption" aria-atomic="true" aria-live="polite"></span><button id="next" aria-label="Next screen">→</button></div><p id="detail" aria-live="polite"></p></dialog>
+<script src="projects.js"></script></body></html>

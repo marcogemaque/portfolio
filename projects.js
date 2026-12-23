@@ -2,12 +2,14 @@ const projects = [
   {
     title: 'Bookworm', type: 'Mobile app', tools: 'Flutter · Dart',
     description: 'A reading journal for books and audiobooks. Browse the shelf by year, track reading time and save new words as you go.',
+    url: 'https://play.google.com/store/apps/details?id=com.busterlock.bookworm&hl=en_GB',
     layout: 'phones',
     screens: [['shelf','Books by year'],['dashboard','Reading dashboard'],['now','Currently reading'],['words','Vocabulary'],['edit','Book details']]
   },
   {
-    title: 'Premature Acceleration', type: 'Arena game', tools: 'Godot · GDScript',
+    title: 'Trail Chasers', type: 'Arena game', tools: 'Godot · GDScript',
     description: 'Four bikes, three lives each, and a trail that can take you out. Cut off rivals, grab power-ups and watch your own back.',
+    url: 'https://cantuariamarco.itch.io/trail-chasers',
     layout: 'game',
     screens: [['arena','Arena gameplay'],['menu','Early menu · Neon League']]
   }
@@ -34,21 +36,38 @@ function show(step){
   get('caption').textContent = label+' · '+(index+1)+' of '+list.length
 }
 for(const project of projects){
-  const card = document.createElement('button')
+  const card = document.createElement('article')
   card.className='card'
-  card.setAttribute('aria-haspopup','dialog')
-  card.innerHTML = '<span class="cover '+project.layout+'">'+project.screens.slice(0,project.layout==='phones'?2:1).map(([file])=>'<img alt="" src="images/'+file+'.webp">').join('')+'</span><small>'+project.type+'　/　'+project.tools+'</small><strong>'+project.title+' <b aria-hidden="true">↗</b></strong><span>'+project.description+'</span>'
-  const summary = card.lastElementChild
-  summary.id = 'summary-'+get('grid').childElementCount
-  card.setAttribute('aria-label',project.title+', '+project.type+', '+project.tools+'. View screenshots')
-  card.setAttribute('aria-describedby',summary.id)
-  card.onclick=()=>{
+  const openGallery = () => {
     current=project
     index=0
     get('title').textContent=project.title
     show(0)
     dialog.showModal()
   }
+  const galleryButton = document.createElement('button')
+  galleryButton.className='card-gallery'
+  galleryButton.type='button'
+  galleryButton.setAttribute('aria-haspopup','dialog')
+  galleryButton.setAttribute('aria-label','View '+project.title+' screenshots')
+  galleryButton.innerHTML = '<span class="cover '+project.layout+'">'+project.screens.slice(0,project.layout==='phones'?2:1).map(([file])=>'<img alt="" src="images/'+file+'.webp">').join('')+'</span>'
+  galleryButton.onclick=openGallery
+
+  const title = document.createElement('a')
+  title.className='project-title'
+  title.href=project.url
+  title.innerHTML='<strong>'+project.title+' <b aria-hidden="true">↗</b></strong>'
+
+  const summary = document.createElement('button')
+  summary.className='card-summary'
+  summary.type='button'
+  summary.textContent=project.description
+  summary.setAttribute('aria-label','View '+project.title+' screenshots')
+  summary.onclick=openGallery
+
+  const metadata = document.createElement('small')
+  metadata.textContent=project.type+'　/　'+project.tools
+  card.append(galleryButton,metadata,title,summary)
   get('grid').append(card)
 }
 get('close').onclick=()=>dialog.close()
